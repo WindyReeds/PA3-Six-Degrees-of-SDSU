@@ -25,7 +25,7 @@ public:
     // Fix TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
         while (adj_ != nullptr) {
-            //
+            // Use neighbors()
         }
         delete[] adj_;
     }
@@ -39,9 +39,9 @@ public:
         return numVertices_ - 1;
     }
 
-    // Done TODO 3: is there an edge between a and b?
+    // Fix TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
-        if (adj_[a]->next == adj_[b] || adj_[b]->next == adj_[a]) {
+        if (neighbors(a) != nullptr && neighbors(b) != nullptr) {
             return true;
         }
         return false;

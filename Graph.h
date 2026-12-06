@@ -39,9 +39,11 @@ public:
         return numVertices_ - 1;
     }
 
-    // TODO 3: is there an edge between a and b?
+    // Done TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
-        //
+        if (adj_[a]->next == adj_[b] || adj_[b]->next == adj_[a]) {
+            return true;
+        }
         return false;
     }
 

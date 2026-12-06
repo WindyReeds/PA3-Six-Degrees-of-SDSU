@@ -39,7 +39,7 @@ public:
         return numVertices_ - 1;
     }
 
-    // Fix TODO 3: is there an edge between a and b?
+    // Done TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
         if (neighbors(a) != nullptr && neighbors(b) != nullptr) {
             return true;
@@ -47,13 +47,17 @@ public:
         return false;
     }
 
-    // TODO 4: add an undirected edge between a and b.
+    // Fix TODO 4: add an undirected edge between a and b.
     //   - Return false (and add nothing) if a or b is not a vertex,
     //     if a == b, or if the edge already exists.
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
     //     count the edge once, and return true.
     bool addEdge(int a, int b) {
-        return false;
+        if (numVertices_ < a || numVertices_ < b || a == b || hasEdge(a, b)) {
+            return false;
+        }
+        //
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?

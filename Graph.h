@@ -56,13 +56,17 @@ public:
         if (numVertices_ < a || numVertices_ < b || a == b || hasEdge(a, b)) {
             return false;
         }
-        //
+        // Add to queue
         return true;
     }
 
-    // TODO 5: how many neighbors does v have?
+    // Fix TODO 5: how many neighbors does v have?
     int degree(int v) const {
-        return 0;
+        int total = 0;
+        while (neighbors(v) != nullptr) {
+            //
+        }
+        return total;
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.

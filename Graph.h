@@ -29,6 +29,7 @@ public:
     // For every row of the adjacency array, steps through the linked list there and deletes each node.
     ~Graph() {
         Node<int> *temp, *next;
+
         for (int i = 0; i < capacity_; i++) {
             temp = adj_[i];
             while (temp != nullptr) {
@@ -53,6 +54,7 @@ public:
     // Run through linked list at adj_[a] and check for b.
     bool hasEdge(int a, int b) const {
         Node<int> *temp;
+
         while (temp != nullptr) {
             if (*temp->data == b) {
                 temp = nullptr;
@@ -64,7 +66,7 @@ public:
         return false;
     }
 
-    // Fix TODO 4: add an undirected edge between a and b.
+    // Done TODO 4: add an undirected edge between a and b.
     //   - Return false (and add nothing) if a or b is not a vertex,
     //     if a == b, or if the edge already exists.
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
@@ -73,7 +75,15 @@ public:
         if (numVertices_ < a || numVertices_ < b || a == b || hasEdge(a, b)) {
             return false;
         }
-        // Add to queue
+        Node<int> *toA, *toB;
+        *toA->data = a;
+        *toB->data = b;
+        toA->next = adj_[b];
+        toB->next = adj_[a];
+        adj_[b] = toA;
+        adj_[a] = toB;
+
+        numEdges_++;
         return true;
     }
 

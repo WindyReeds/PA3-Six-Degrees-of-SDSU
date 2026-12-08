@@ -49,11 +49,18 @@ public:
         return numVertices_ - 1;
     }
 
-    // Fix TODO 3: is there an edge between a and b?
+    // Done TODO 3: is there an edge between a and b?
+    // Run through linked list at adj_[a] and check for b.
     bool hasEdge(int a, int b) const {
-        if (neighbors(a) != nullptr && neighbors(b) != nullptr) {
-            return true;
+        Node<int> *temp;
+        while (temp != nullptr) {
+            if (*temp->data == b) {
+                temp = nullptr;
+                return true;
+            }
+            temp = temp->next;
         }
+        temp = nullptr;
         return false;
     }
 

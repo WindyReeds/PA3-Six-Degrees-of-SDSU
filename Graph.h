@@ -11,7 +11,7 @@
 //   - New neighbors go at the FRONT of a chain.
 class Graph {
 private:
-    Node<int>** adj_;     // an array of capacity_ chain heads; each head is a node whose data points to one neighbor's number
+    Node<int>** adj_;     // adjacency array of linked list heads; each node in a list points to one neighbor's number
     int capacity_;        // the most vertices this graph can hold
     int numVertices_;     // how many vertices have been added
     int numEdges_;        // how many friendships (each counted once)
@@ -25,10 +25,17 @@ public:
         }
     }
 
-    // Fix TODO 2: free every node, every int it holds, and the adjacency array.
+    // Done TODO 2: free every node, every int it holds, and the adjacency array.
+    // For every row of the adjacency array, steps through the linked list there and deletes each node.
     ~Graph() {
-        while (adj_ != nullptr) {
-            // Use neighbors()
+        Node<int> *temp, *next;
+        for (int i = 0; i < capacity_; i++) {
+            temp = adj_[i];
+            while (temp != nullptr) {
+                next = temp->next;
+                delete temp;
+                temp = next;
+            }
         }
         delete[] adj_;
     }

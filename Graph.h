@@ -53,7 +53,7 @@ public:
     // Done TODO 3: is there an edge between a and b?
     // Run through linked list at adj_[a] and check for b.
     bool hasEdge(int a, int b) const {
-        Node<int> *temp;
+        Node<int> *temp = adj_[a];
 
         while (temp != nullptr) {
             if (*temp->data == b) {
@@ -87,12 +87,16 @@ public:
         return true;
     }
 
-    // Fix TODO 5: how many neighbors does v have?
+    // Done TODO 5: how many neighbors does v have?
     int degree(int v) const {
         int total = 0;
-        while (neighbors(v) != nullptr) {
-            // Use ->next
+        Node<int> *temp = adj_[v];
+
+        while (temp != nullptr) {
+            total++;
+            temp = temp->next;
         }
+        temp = nullptr;
         return total;
     }
 

@@ -142,7 +142,7 @@ bool Network::load(const std::string& fileName) {
 
 // ===================== SEARCHING =====================
 
-// TODO 9: breadth-first search from start.
+// Done TODO 9: breadth-first search from start.
 //   When it finishes:
 //     dist[v]   is the fewest friendships from start to v, or -1 if v cannot be reached.
 //     parent[v] is the vertex BFS came from to reach v, or -1 for start and unreached vertices.
@@ -151,20 +151,21 @@ bool Network::load(const std::string& fileName) {
 void Network::bfs(int start, int* parent, int* dist) const {
     Queue<int> q;
     Node<int>* temp = graph_.neighbors(start);
-    int v = start;  // Current vertex
+    int v = start;      // Current vertex
 
     dist[start] = 0;
     parent[start] = -1;
 
     int i = 1;
-    while (!q.isEmpty()) {
-        // Enqueue neighbors, set dist and parent of each
+    while (!q.isEmpty() || i == 1) {
+        // Enqueue neighbors, set dist[] and parent[] of each
         while (temp->next != nullptr) {
-            q.enqueue(temp->next->data);
-            dist[v] = i;
-            parent[v] = *temp->data;
-
-            temp = temp->next;
+            if (dist[v] > -1) {
+                q.enqueue(temp->next->data);
+                dist[v] = i;
+                parent[v] = *temp->data;
+                temp = temp->next;
+            }
         }
         // Sets current vertex to next in queue
         v = *q.dequeue();
@@ -185,6 +186,9 @@ void Network::bfs(int start, int* parent, int* dist) const {
 //       Path: <a> -> <name> -> ... -> <b>
 //   Hint: parent[] walks the path BACKWARD, from b to a.
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
+    bfs()
+
+    // Use parent[] to draw path
 }
 
 // TODO 11: suggest new friends for name: friends of friends who are not

@@ -255,7 +255,6 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
     // All vertices of a group are assigned groupNumber
     // group[w] == 0 means vertex is unvisited
     group[v] = groupNumber;
-    while
     for (int w = 0; w < graph_.numVertices(); w++) {
         if (group[w] == 0 && graph_.hasEdge(w, v)) {
             markGroup(w, group, groupNumber);
@@ -273,6 +272,33 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
 //     with names in vertex order.
 void Network::friendGroups() const {
     // DFS but only print vertices with same group[]
+    int v = 0;
+    int groupNumber = 1;
+    int totalGroups = 0;
+    int group[graph_.numVertices()];
+    int size[graph_.numVertices()];
+
+    markGroup(v, group, groupNumber);
+    // Count groups and size of each
+    for (int i = 0; i < graph_.numVertices(); i++) {
+        size[groupNumber]++;
+        if (group[i] != groupNumber) {
+            groupNumber++;
+            totalGroups++;
+        }
+    }
+    std::cout << "Friend groups: " << groupNumber << std::endl;
+
+    // List each group number, size, and members
+    groupNumber = 1;
+    for (int i = 0; i < totalGroups; i++) {
+        std::cout << "Group " << groupNumber << " (" << size[groupNumber] << "): ";
+        for (int j : group) {
+            if (group[j] == groupNumber) {
+                std::cout << people_[group[j]] << " ";
+            }
+        }
+    }
 }
 
 // ===================== STATS =====================

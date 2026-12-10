@@ -76,7 +76,7 @@ Network::~Network() {
     delete[] people_;
 }
 
-// TODO 8: open the network file and build the network.
+// Done TODO 8: open the network file and build the network.
 //   The file has two kinds of lines:
 //     PERSON <name> <bio>     name is one word. bio is the rest of the line.
 //     FRIENDS <name> <name>
@@ -93,6 +93,8 @@ Network::~Network() {
 //       Error: unknown line: <line>
 //   - Return false right after printing any error. Return true at the end.
 bool Network::load(const std::string& fileName) {
+    // DONE
+    // Open file
     std::ifstream file(fileName);
     file.open(fileName);
     if (!file.is_open()) {
@@ -100,30 +102,41 @@ bool Network::load(const std::string& fileName) {
         return false;
     }
 
+    // DONE
     // Get info at lines labeled PERSON
     std::string line, name, bio;
     for (int i = 0; i < MAX_PEOPLE; i++) {
         nextLine(file, line);
-        splitFirst(line, line, line);   // Split label from rest of line
-        splitFirst(line, name, bio);    // Split name and bio
-        graph_.addVertex();
-        people_[i] = new Person(name, bio);
+        splitFirst(line, line, line);       // Split label from rest of line
+        splitFirst(line, name, bio);        // Split name and bio
+        if (index_.contains(name)) {
+            std::cout << "Error: " << name << " is listed twice." << std::endl;
+        } else {
+            graph_.addVertex();
+            people_[i] = new Person(name, bio);
+            index_.insert({name, i});
+        }
     }
 
+    // DONE
     // Get info at lines labeled FRIENDS
     std::string person1, person2;
     while (nextLine(file, line)) {
         splitFirst(line, line, line);
         splitFirst(line, person1, person2);
-        indexOf(person1);
+        if (!index_.contains(person1)) {
+            std::cout << "Error: " << person1 << " is not in the network." << std::endl;
+            return false;
+        } if (!index_.contains(person2)) {
+            std::cout << "Error: " << person2 << " is not in the network." << std::endl;
+            return false;
+        } if (person1 == person2) {
+            std::cout << "Error: bad friendship " << person1 << " " << person2 << "." << std::endl;
+            return false;
+        }
+        graph_.addEdge(indexOf(person1), indexOf(person2));
     }
-
-    nextLine(file, line);
-    if (people_[] == line) {
-        std::cout << name << " is listed twice." << std::endl;
-    }
-
-    //
+    return true;
 }
 
 // ===================== SEARCHING =====================

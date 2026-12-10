@@ -93,12 +93,36 @@ Network::~Network() {
 //       Error: unknown line: <line>
 //   - Return false right after printing any error. Return true at the end.
 bool Network::load(const std::string& fileName) {
-    std::fstream file(fileName);
+    std::ifstream file(fileName);
     file.open(fileName);
     if (!file.is_open()) {
         std::cout << "Error: could not open file " << fileName << std::endl;
         return false;
     }
+
+    // Get info at lines labeled PERSON
+    std::string line, name, bio;
+    for (int i = 0; i < MAX_PEOPLE; i++) {
+        nextLine(file, line);
+        splitFirst(line, line, line);   // Split label from rest of line
+        splitFirst(line, name, bio);    // Split name and bio
+        graph_.addVertex();
+        people_[i] = new Person(name, bio);
+    }
+
+    // Get info at lines labeled FRIENDS
+    std::string person1, person2;
+    while (nextLine(file, line)) {
+        splitFirst(line, line, line);
+        splitFirst(line, person1, person2);
+        indexOf(person1);
+    }
+
+    nextLine(file, line);
+    if (people_[] == line) {
+        std::cout << name << " is listed twice." << std::endl;
+    }
+
     //
 }
 

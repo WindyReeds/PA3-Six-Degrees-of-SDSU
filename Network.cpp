@@ -69,7 +69,7 @@ Network::~Network() {
     for (int i = 0; i < MAX_PEOPLE; i++) {
         temp = people_[i];
         while (temp != nullptr) {
-            next = temp->next;
+            // next = temp->next;
             delete temp;
             temp = next;
         }
@@ -174,7 +174,7 @@ void Network::bfs(int start, int* parent, int* dist) const {
     }
 }
 
-// TODO 10: print how a and b are connected.
+// Fix TODO 10: print how a and b are connected.
 //   - If a name is not in the network, print exactly (check a first):
 //       Error: <name> is not in the network.
 //   - If a and b are the same person, print exactly:
@@ -186,7 +186,19 @@ void Network::bfs(int start, int* parent, int* dist) const {
 //       Path: <a> -> <name> -> ... -> <b>
 //   Hint: parent[] walks the path BACKWARD, from b to a.
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
-    bfs()
+    if (!index_.contains(a)) {
+        std::cout << "Error: " << a << " is not in the network." << std::endl;
+    } if (a == b) {
+        std::cout << "That is the same person." << std::endl;
+    }
+
+    int parent[graph_.numVertices()], dist[graph_.numEdges()];
+    bfs(indexOf(a), parent, dist);
+    if (dist[indexOf(b)] == -1) {
+        std::cout << a << " and " << b << " are not connected." << std::endl;
+    }
+    std::cout << "Degrees of separation: " << dist[indexOf(b)] << std::endl;
+    std::cout << "Path: ";
 
     // Use parent[] to draw path
 }
@@ -203,6 +215,25 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 //     If there are none, print:
 //         (none)
 void Network::suggestFriends(const std::string& name) const {
+    if (!index_.contains(name)) {
+        std::cout << "Error: " << name << " is not in the network." << std::endl;
+        return;
+    }
+    std::cout << "Friend suggestions for " << name << ":" << std::endl;
+
+    int parent[graph_.numVertices()], dist[graph_.numEdges()];
+    bfs(indexOf(name), parent, dist);
+    for (int v = 0; v < graph_.numVertices(); v++) {
+        int k = 0;
+        if (dist[v] == 2) {
+            // Count mutual friends
+            if (dist[parent[v]] == 1) {
+                k++;
+            }
+        }
+        std::cout << people_[v] << " (" << k << " mutual)" << std::endl;
+    }
+    std::cout << "(none)" << std::endl;
 }
 
 // ===================== GROUPS =====================

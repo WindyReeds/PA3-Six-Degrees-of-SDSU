@@ -11,7 +11,7 @@
 //   - New neighbors go at the FRONT of a chain.
 class Graph {
 private:
-    Node<int>** adj_;     // adjacency array of linked list heads; each node in a list points to one neighbor's number
+    Node<int>** adj_;     // adjacency array of linked list heads; each node in a list holds one neighbor's number
     int capacity_;        // the most vertices this graph can hold
     int numVertices_;     // how many vertices have been added
     int numEdges_;        // how many friendships (each counted once)

@@ -1,6 +1,7 @@
 #include "Network.h"
 #include <iostream>
 #include <fstream>
+#include <queue>
 
 // ===================== GIVEN HELPERS (do not change) =====================
 
@@ -130,7 +131,7 @@ bool Network::load(const std::string& fileName) {
         } if (!index_.contains(person2)) {
             std::cout << "Error: " << person2 << " is not in the network." << std::endl;
             return false;
-        } if (person1 == person2) {
+        } if (person1 == person2 || graph_.hasEdge(indexOf(person1), indexOf(person2))) {
             std::cout << "Error: bad friendship " << person1 << " " << person2 << "." << std::endl;
             return false;
         }
@@ -148,6 +149,28 @@ bool Network::load(const std::string& fileName) {
 //   - Use Queue<int>. enqueue(new int(v)). Every pointer you dequeue, you delete.
 //   - Visit neighbors in the order neighbors() gives them.
 void Network::bfs(int start, int* parent, int* dist) const {
+    Queue<int> q;
+    Node<int>* temp = graph_.neighbors(start);
+    int v = start;  // Current vertex
+
+    dist[start] = 0;
+    parent[start] = -1;
+
+    int i = 1;
+    while (!q.isEmpty()) {
+        // Enqueue neighbors, set dist and parent of each
+        while (temp->next != nullptr) {
+            q.enqueue(temp->next->data);
+            dist[v] = i;
+            parent[v] = *temp->data;
+
+            temp = temp->next;
+        }
+        // Sets current vertex to next in queue
+        v = *q.dequeue();
+        temp = graph_.neighbors(v);
+        i++;
+    }
 }
 
 // TODO 10: print how a and b are connected.

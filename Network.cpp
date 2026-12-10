@@ -203,7 +203,7 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
     // Use parent[] to draw path
 }
 
-// TODO 11: suggest new friends for name: friends of friends who are not
+// Done TODO 11: suggest new friends for name: friends of friends who are not
 // already friends with name, and are not name.
 //   - If name is not in the network, print exactly:
 //       Error: <name> is not in the network.
@@ -215,6 +215,9 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 //     If there are none, print:
 //         (none)
 void Network::suggestFriends(const std::string& name) const {
+
+    //
+
     if (!index_.contains(name)) {
         std::cout << "Error: " << name << " is not in the network." << std::endl;
         return;
@@ -222,13 +225,19 @@ void Network::suggestFriends(const std::string& name) const {
     std::cout << "Friend suggestions for " << name << ":" << std::endl;
 
     int parent[graph_.numVertices()], dist[graph_.numEdges()];
+    int parent2[graph_.numVertices()], dist2[graph_.numEdges()];
+    int k, v2;
     bfs(indexOf(name), parent, dist);
     for (int v = 0; v < graph_.numVertices(); v++) {
-        int k = 0;
+        k = 0;
         if (dist[v] == 2) {
-            // Count mutual friends
-            if (dist[parent[v]] == 1) {
-                k++;
+            // BFS from current vertex, compare vertices with dist == 1 to those from start vertex with dist == 1
+            v2 = v;
+            bfs(v2, parent2, dist2);
+            for (int v = 0; v < graph_.numVertices(); v++) {
+                if (dist[v] == 1 && dist2[v2] == 1) {
+                    k++;
+                }
             }
         }
         std::cout << people_[v] << " (" << k << " mutual)" << std::endl;

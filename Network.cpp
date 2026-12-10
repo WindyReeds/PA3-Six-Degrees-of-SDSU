@@ -227,6 +227,7 @@ void Network::suggestFriends(const std::string& name) const {
     int parent[graph_.numVertices()], dist[graph_.numEdges()];
     int parent2[graph_.numVertices()], dist2[graph_.numEdges()];
     int k, v2;
+    bool foundFriend = false;
     bfs(indexOf(name), parent, dist);
     for (int v = 0; v < graph_.numVertices(); v++) {
         k = 0;
@@ -239,10 +240,13 @@ void Network::suggestFriends(const std::string& name) const {
                     k++;
                 }
             }
+            std::cout << people_[v] << " (" << k << " mutual)" << std::endl;
+            foundFriend = true;
         }
-        std::cout << people_[v] << " (" << k << " mutual)" << std::endl;
     }
-    std::cout << "(none)" << std::endl;
+    if (!foundFriend) {
+        std::cout << "(none)" << std::endl;
+    }
 }
 
 // ===================== GROUPS =====================

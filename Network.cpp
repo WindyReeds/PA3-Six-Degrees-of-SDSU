@@ -215,9 +215,6 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
 //     If there are none, print:
 //         (none)
 void Network::suggestFriends(const std::string& name) const {
-
-    //
-
     if (!index_.contains(name)) {
         std::cout << "Error: " << name << " is not in the network." << std::endl;
         return;
@@ -251,10 +248,19 @@ void Network::suggestFriends(const std::string& name) const {
 
 // ===================== GROUPS =====================
 
-// TODO 12: depth-first search. Give v and everyone reachable from v the same groupNumber.
+// Done TODO 12: depth-first search. Give v and everyone reachable from v the same groupNumber.
 //   - Must be recursive.
 //   - group[w] is 0 if w has not been given a group yet.
 void Network::markGroup(int v, int* group, int groupNumber) const {
+    // All vertices of a group are assigned groupNumber
+    // group[w] == 0 means vertex is unvisited
+    group[v] = groupNumber;
+    while
+    for (int w = 0; w < graph_.numVertices(); w++) {
+        if (group[w] == 0 && graph_.hasEdge(w, v)) {
+            markGroup(w, group, groupNumber);
+        }
+    }
 }
 
 // TODO 13: print every friend group.
@@ -266,6 +272,7 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
 //       Group <g> (<size>): <name>, <name>, ...
 //     with names in vertex order.
 void Network::friendGroups() const {
+    // DFS but only print vertices with same group[]
 }
 
 // ===================== STATS =====================

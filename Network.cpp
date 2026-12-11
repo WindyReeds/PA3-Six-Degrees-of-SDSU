@@ -61,18 +61,11 @@ Network::Network() : people_(nullptr), graph_(MAX_PEOPLE) {
     }
 }
 
-// Fix TODO 7: free every Person and the people_ array.
+// Done TODO 7: free every Person and the people_ array.
 // (graph_ and index_ clean up after themselves.)
 Network::~Network() {
-    Person *temp, *next;
-
     for (int i = 0; i < MAX_PEOPLE; i++) {
-        temp = people_[i];
-        while (temp != nullptr) {
-            // next = temp->next;
-            delete temp;
-            temp = next;
-        }
+        delete people_[i];
     }
     delete[] people_;
 }
@@ -262,7 +255,7 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
     }
 }
 
-// TODO 13: print every friend group.
+// Done TODO 13: print every friend group.
 //   - Groups are numbered 1, 2, 3, ... Start a new group at the first person,
 //     in vertex order, who does not have a group yet.
 //   - Print exactly:

@@ -55,14 +55,17 @@ public:
     bool hasEdge(int a, int b) const {
         Node<int> *temp = adj_[a];
 
+        // Debug
+        std::cout << a << " checking for " << b << std::endl;
+
         while (temp != nullptr) {
+            std::cout << *temp->data << std::endl;
             if (*temp->data == b) {
                 temp = nullptr;
                 return true;
             }
             temp = temp->next;
         }
-        temp = nullptr;
         return false;
     }
 
@@ -75,8 +78,8 @@ public:
         if (numVertices_ < a || numVertices_ < b || a == b || hasEdge(a, b)) {
             return false;
         }
-        Node<int> *toA = adj_[a];
-        Node<int> *toB = adj_[b];
+        Node<int> *toA = new Node<int>(new int(a));
+        Node<int> *toB = new Node<int>(new int(a));
         *toA->data = a;
         *toB->data = b;
         toA->next = adj_[a];

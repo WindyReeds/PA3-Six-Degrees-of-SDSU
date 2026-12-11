@@ -141,7 +141,7 @@ bool Network::load(const std::string& fileName) {
 //   - Visit neighbors in the order neighbors() gives them.
 void Network::bfs(int start, int* parent, int* dist) const {
     Queue<int> q;
-    Node<int>* temp = graph_.neighbors(start);
+    Node<int> *temp = graph_.neighbors(start);
     int v = start;      // Current vertex
 
     dist[start] = 0;
@@ -150,9 +150,9 @@ void Network::bfs(int start, int* parent, int* dist) const {
     int i = 1;
     while (!q.isEmpty() || i == 1) {
         // Enqueue neighbors, set dist[] and parent[] of each
-        while (temp->next != nullptr) {
+        while (temp != nullptr) {
             if (dist[v] > -1) {
-                q.enqueue(temp->next->data);
+                q.enqueue(temp->data);
                 dist[v] = i;
                 parent[v] = *temp->data;
                 temp = temp->next;

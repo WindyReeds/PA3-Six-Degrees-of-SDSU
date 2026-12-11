@@ -89,7 +89,7 @@ Network::~Network() {
 bool Network::load(const std::string& fileName) {
     // DONE
     // Open file
-    std::ifstream file(fileName);
+    std::ifstream file;
     file.open(fileName);
     if (!file.is_open()) {
         std::cout << "Error: could not open file " << fileName << std::endl;
@@ -102,7 +102,6 @@ bool Network::load(const std::string& fileName) {
     std::string person1, person2;
     int i = 0;
     while (nextLine(file, line)) {
-        nextLine(file, line);
         splitFirst(line, label, line);          // Split label from rest of line
         if (label == "PERSON") {
             splitFirst(line, name, bio);        // Split name and bio
@@ -115,20 +114,18 @@ bool Network::load(const std::string& fileName) {
                 i++;
             }
         } if (label == "FRIENDS") {
-            while (nextLine(file, line)) {
-                splitFirst(line, person1, person2);
-                if (!index_.contains(person1)) {
-                    std::cout << "Error: " << person1 << " is not in the network." << std::endl;
-                    return false;
-                } if (!index_.contains(person2)) {
-                    std::cout << "Error: " << person2 << " is not in the network." << std::endl;
-                    return false;
-                } if (person1 == person2 || graph_.hasEdge(indexOf(person1), indexOf(person2))) {
-                    std::cout << "Error: bad friendship " << person1 << " " << person2 << "." << std::endl;
-                    return false;
-                }
-                graph_.addEdge(indexOf(person1), indexOf(person2));
+            splitFirst(line, person1, person2);
+            if (!index_.contains(person1)) {
+                std::cout << "Error: " << person1 << " is not in the network." << std::endl;
+                return false;
+            } if (!index_.contains(person2)) {
+                std::cout << "Error: " << person2 << " is not in the network." << std::endl;
+                return false;
+            } if (person1 == person2 || graph_.hasEdge(indexOf(person1), indexOf(person2))) {
+                std::cout << "Error: bad friendship " << person1 << " " << person2 << "." << std::endl;
+                return false;
             }
+            graph_.addEdge(indexOf(person1), indexOf(person2));
         }
     }
     return true;

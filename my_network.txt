@@ -1,1 +1,8 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Alistar //
+PERSON BobbyWobbles Tremendously unserious
+PERSON DravenousDark Raids 30 hours a week
+PERSON Eidelwyghne 
+PERSON Glimbo The mascot
+PERSON
+
+FRIENDS //

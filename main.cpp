@@ -47,7 +47,7 @@ int main(int argc, char* argv[]) {
         std::cout << "4. Network stats" << std::endl;
         std::cout << "5. Hash report (extra credit)" << std::endl;
         std::cout << "6. Quit" << std::endl;
-        std::cout << "Choose: ";
+        std::cout << "Choose: ";    
         if (!std::getline(std::cin, choice)) {
             break;
         }

@@ -112,16 +112,9 @@ bool Network::load(const std::string& fileName) {
                 people_[i] = new Person(name, bio);
                 index_.insert({name, i});
                 i++;
-                    std::cout << *people_[i-1] << std::endl;    // Debug
             }
         } if (label == "FRIENDS") {
             splitFirst(line, person1, person2);
-
-            // Debug
-            if (person1 == "Milo" && person2 == "Jade") {
-                std::cout << "Milo-Jade: " << indexOf(person1) << "-" << indexOf(person2) << std::endl;   // Debug
-            }
-
             if (!index_.contains(person1)) {
                 std::cout << "Error: " << person1 << " is not in the network." << std::endl;
                 return false;
@@ -133,9 +126,6 @@ bool Network::load(const std::string& fileName) {
                 return false;
             }
             graph_.addEdge(indexOf(person1), indexOf(person2));
-
-            // Debug
-            // std::cout << *graph_.neighbors(indexOf(person1))->data << "-" << *graph_.neighbors(indexOf(person2))->data << std::endl;
         }
     }
     return true;

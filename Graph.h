@@ -53,10 +53,11 @@ public:
     // Done TODO 3: is there an edge between a and b?
     // Run through linked list at adj_[a] and check for b.
     bool hasEdge(int a, int b) const {
+        if (a == b) {
+            std::cout << "Error: adding edge between same vertex " << a << std::endl;
+            return false;
+        }
         Node<int> *temp = adj_[a];
-
-        // Debug
-        std::cout << a << " checking for " << b << std::endl;
 
         while (temp != nullptr) {
             std::cout << *temp->data << std::endl;
@@ -79,11 +80,9 @@ public:
             return false;
         }
         Node<int> *toA = new Node<int>(new int(a));
-        Node<int> *toB = new Node<int>(new int(a));
-        *toA->data = a;
-        *toB->data = b;
-        toA->next = adj_[a];
-        toB->next = adj_[b];
+        Node<int> *toB = new Node<int>(new int(b));
+        toA->next = adj_[b];
+        toB->next = adj_[a];
         adj_[b] = toA;
         adj_[a] = toB;
 

@@ -60,7 +60,6 @@ public:
         Node<int> *temp = adj_[a];
 
         while (temp != nullptr) {
-            std::cout << *temp->data << std::endl;
             if (*temp->data == b) {
                 temp = nullptr;
                 return true;

@@ -75,8 +75,8 @@ public:
         if (numVertices_ < a || numVertices_ < b || a == b || hasEdge(a, b)) {
             return false;
         }
-        Node<int> *toA;
-        Node<int> *toB;
+        Node<int> *toA = Node<int>*(adj_[a]);
+        Node<int> *toB = Node<int>*(adj_[b]);
         *toA->data = a;
         *toB->data = b;
         toA->next = adj_[a];

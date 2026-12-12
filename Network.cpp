@@ -142,21 +142,23 @@ bool Network::load(const std::string& fileName) {
 void Network::bfs(int start, int* parent, int* dist) const {
     Queue<int> q;
     Node<int> *temp = graph_.neighbors(start);
-    int v = start;      // Current vertex
+    int v = start + 1;      // Current vertex
 
+    for (int i = 0; i < graph_.numVertices(); i++) {
+        dist[i] = -1;
+    }
     dist[start] = 0;
     parent[start] = -1;
 
+    // It might be stuck in a loop enqueuing the same nodes
     int i = 1;
     while (!q.isEmpty() || i == 1) {
         // Enqueue neighbors, set dist[] and parent[] of each
-        while (temp != nullptr) {
-            if (dist[v] > -1) {
-                q.enqueue(temp->data);
-                dist[v] = i;
-                parent[v] = *temp->data;
-                temp = temp->next;
-            }
+        if (dist[v] == -1) {
+            q.enqueue(temp->data);
+            dist[v] = i;
+            parent[v] = *temp->data;
+            temp = temp->next;
         }
         // Sets current vertex to next in queue
         v = *q.dequeue();
